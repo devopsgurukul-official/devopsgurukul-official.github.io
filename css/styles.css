@@ -433,6 +433,7 @@ p { margin: 0 0 1em; }
 }
 .data-steps .track-top { margin-bottom: 1rem; }
 .data-steps h4 { margin: 0; font: inherit; letter-spacing: normal; }
+.data-steps p { margin-top: .55rem; font-size: .85rem; font-weight: 400; }
 .data-step-arrow {
   position: absolute; left: calc(100% + .75rem); top: 50%; transform: translate(-50%, -50%);
   color: var(--blue); pointer-events: none;

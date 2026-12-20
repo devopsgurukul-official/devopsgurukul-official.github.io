@@ -27,7 +27,7 @@ Search for `EDIT:` comments in the code to find the places most likely to change
 
 - **Learning format:** Describe the practical component as working sessions, not labs or lab access.
 - **Mentor messaging:** Emphasize practical guidance and feedback rather than combined years of experience.
-- **Curriculum styling:** Both tracks share the standard card background and blue icon accents in light and dark themes. The Data Engineering learning path uses topic icons and arrows that adapt to desktop, tablet and mobile layouts.
+- **Curriculum styling:** Both tracks share the standard card background and blue icon accents in light and dark themes. The Data Engineering learning path uses topic icons, short descriptions and arrows that adapt to desktop, tablet and mobile layouts.
 - **Lightweight:** no frameworks, no web fonts (uses each device's system font), inline SVG icons. About 14 KB gzipped in total.
 - **Themes:** Light / Dark / System switch in the header. The choice is saved in the browser; "System" follows the device setting and updates live when it changes.
 - **Benefits layout:** When editing `#why`, check both themes at narrow widths (320px) and with text enlarged to 200%; headings and card labels should wrap without clipping.
