@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevOps Gurukul | Live online tuition for Linux, Cloud, DevOps &amp; Data Engineering</title>
+  <meta name="description" content="Daily live online tuition for Linux, Cloud, DevOps and Data Engineering, taught by Gurus working in the industry. Small batches, daily labs, doubt clearing. ₹10,000 per month.">
+  <meta name="robots" content="index, follow, noarchive">
+  <meta name="copyright" content="© DevOps Gurukul. All rights reserved.">
+  <meta property="og:title" content="DevOps Gurukul — Linux · Cloud · DevOps">
+  <meta property="og:description" content="Daily live online tuition by industry Gurus. Join from anywhere. ₹10,000/month.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://issaurabhpandey.github.io/devops-gurukul-website/">
+  <meta property="og:image" content="https://issaurabhpandey.github.io/devops-gurukul-website/assets/logo-square.png">
+  <link rel="canonical" href="https://issaurabhpandey.github.io/devops-gurukul-website/">
+  <meta name="theme-color" content="#06080F">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Apply the saved theme before first paint so the page never flashes the wrong colours -->
+  <script>
+    (function () {
+      var d = document.documentElement, pref = "system";
+      try { pref = localStorage.getItem("theme") || "system"; } catch (e) {}
+      var light = pref === "light" || (pref === "system" && matchMedia("(prefers-color-scheme: light)").matches);
+      d.dataset.themePref = pref;
+      d.dataset.theme = light ? "light" : "dark";
+      d.classList.add("js");
+    })();
+  </script>
+  <script src="js/protect.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Line icons, referenced with <use href="#i-name"> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+      <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+      <symbol id="i-branch" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+      <symbol id="i-pulse" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="DevOps Gurukul home">
+        <img src="assets/logo-mark.svg" alt="" width="46" height="42">
+        <span>DevOps <em>Gurukul</em></span>
+      </a>
+      <nav id="nav-links" class="nav-links">
+        <a href="#why">Why us</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Fees</a>
+        <a href="#gurus">Gurus</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm wa" data-msg="Hi DevOps Gurukul! I'd like to book a free demo class." href="https://wa.me/919424770177">Book free demo</a>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-option="light" aria-pressed="false" title="Light"><svg class="ico"><use href="#i-sun"/></svg></button>
+        <button type="button" data-theme-option="dark" aria-pressed="false" title="Dark"><svg class="ico"><use href="#i-moon"/></svg></button>
+        <button type="button" data-theme-option="system" aria-pressed="false" title="System default"><svg class="ico"><use href="#i-monitor"/></svg></button>
+      </div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <a class="pill wa" data-msg="Hi DevOps Gurukul! When does the next batch start?" href="https://wa.me/919424770177">
+            <span class="dot"></span> New batch enrolling · Live online, join from anywhere
+            <svg class="ico ico-sm"><use href="#i-arrow"/></svg>
+          </a>
+          <h1>Daily tuition for <span class="grad">Linux, Cloud, DevOps &amp; Data.</span></h1>
+          <p class="lead">
+            A fixed daily class, a small batch, and a Guru who knows your progress
+            and clears every doubt. Taught live by Gurus working in the industry. ₹10,000 a month, pay as you go.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary wa" data-msg="Hi DevOps Gurukul! I'd like to book a free demo class." href="https://wa.me/919424770177">
+              Book a free demo class <svg class="ico ico-sm"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#curriculum">Explore curriculum</a>
+          </div>
+          <p class="sa-line"><span lang="sa">विद्या ददाति विनयम्</span> · knowledge gives humility</p>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="terminal">
+            <div class="terminal-bar"><i></i><i></i><i></i><span>shishya@gurukul ~ </span></div>
+            <pre><code><span class="c">$</span> git push origin main
+<span class="ok">✓</span> CI pipeline passed <span class="dim">in 42s</span>
+<span class="c">$</span> terraform apply
+<span class="ok">✓</span> 12 resources created on AWS
+<span class="c">$</span> kubectl rollout status deploy/app
+<span class="ok">✓</span> deployment "app" successfully rolled out
+<span class="c">$</span> echo $MANTRA
+<span class="saffron">Abhyas se Kaushal</span><span class="cursor">▍</span></code></pre>
+          </div>
+          <div class="float-card fc-1"><svg class="ico"><use href="#i-check"/></svg> Hands-on labs every day</div>
+          <div class="float-card fc-2"><svg class="ico"><use href="#i-users"/></svg> 5 industry Gurus</div>
+        </div>
+      </div>
+
+      <div class="container daily reveal">
+        <p class="daily-label"><span class="sa" lang="sa">दिनचर्या</span> A day at the Gurukul</p>
+        <ol class="daily-flow">
+          <li><span class="daily-icon"><svg class="ico"><use href="#i-monitor"/></svg></span><div><small class="sa" lang="sa">श्रवण · Shravana</small><strong>Live class</strong><span>Today’s topic, taught live</span></div></li>
+          <li><span class="daily-icon"><svg class="ico"><use href="#i-terminal"/></svg></span><div><small class="sa" lang="sa">अभ्यास · Abhyasa</small><strong>Hands-on lab</strong><span>Practise it the same day</span></div></li>
+          <li><span class="daily-icon"><svg class="ico"><use href="#i-chat"/></svg></span><div><small class="sa" lang="sa">शंका समाधान · Shanka Samadhana</small><strong>Doubt clearing</strong><span>Every question answered</span></div></li>
+          <li><span class="daily-icon"><svg class="ico"><use href="#i-target"/></svg></span><div><small class="sa" lang="sa">मनन · Manana</small><strong>Daily challenge</strong><span>A real-world task to master it</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section id="why" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="sa" lang="sa">गुरु–शिष्य परम्परा</span> Why tuition, not a course</p>
+          <h2>The Guru–Shishya way,<br>rebuilt for working professionals.</h2>
+        </div>
+        <div class="bento">
+          <article class="card card-feature reveal">
+            <div class="card-icon"><svg class="ico"><use href="#i-users"/></svg></div>
+            <h3>A Guru who knows your progress</h3>
+            <p>Recorded courses leave you alone with videos you never finish. Here, a Guru teaches you live every day, reviews your work and tells you what to fix next. Every Guru works in the industry and uses these tools on the job.</p>
+            <div class="avatar-stack">
+              <span>A</span><span>A</span><span>G</span><span>S</span><span>V</span>
+              <em>5 Gurus · 50+ years of combined experience</em>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon"><svg class="ico"><use href="#i-calendar"/></svg></div>
+            <h3>Daily classes, fixed routine</h3>
+            <p>A set time every day keeps you consistent. Recordings if you miss one.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon"><svg class="ico"><use href="#i-tool"/></svg></div>
+            <h3>Hands-on labs every day</h3>
+            <p>Every class ends in a lab. Build, break and fix real systems.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon"><svg class="ico"><use href="#i-check"/></svg></div>
+            <h3>Daily challenges &amp; progress checks</h3>
+            <p>Daily practice tasks and regular tests, so you actually retain it.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-icon"><svg class="ico"><use href="#i-pin"/></svg></div>
+            <h3>Learn from anywhere</h3>
+            <p>100% live online. Join from any city or country with just a laptop.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURRICULUM -->
+    <section id="curriculum" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="sa" lang="sa">पाठ्यक्रम</span> Curriculum</p>
+          <h2>Two tracks. Pick yours.</h2>
+          <p class="section-lead">The DevOps &amp; Cloud roadmap rolls on month to month, and the Data Engineering track runs alongside it. Join in any month, and your Guru places you at the right stage after your first class.</p>
+        </div>
+        <h3 class="track-title reveal">DevOps &amp; Cloud</h3>
+        <div class="tracks">
+          <article class="track reveal">
+            <div class="track-top"><svg class="ico"><use href="#i-terminal"/></svg><span>01</span></div>
+            <h3>Foundations</h3>
+            <p>Linux administration, networking, Bash scripting and Git workflows.</p>
+            <ul class="tags"><li>Linux</li><li>Bash</li><li>Git</li></ul>
+          </article>
+          <article class="track reveal">
+            <div class="track-top"><svg class="ico"><use href="#i-cloud"/></svg><span>02</span></div>
+            <h3>Cloud</h3>
+            <p>Compute, storage, networking, IAM and cost on all three major clouds.</p>
+            <ul class="tags"><li>AWS</li><li>Azure</li><li>GCP</li></ul>
+          </article>
+          <article class="track reveal">
+            <div class="track-top"><svg class="ico"><use href="#i-box"/></svg><span>03</span></div>
+            <h3>Containers</h3>
+            <p>Build images, run containers, then orchestrate at scale with Kubernetes.</p>
+            <ul class="tags"><li>Docker</li><li>Kubernetes</li><li>Helm</li></ul>
+          </article>
+          <article class="track reveal">
+            <div class="track-top"><svg class="ico"><use href="#i-code"/></svg><span>04</span></div>
+            <h3>Infrastructure as Code</h3>
+            <p>Provision and configure entire environments with code, not clicks.</p>
+            <ul class="tags"><li>Terraform</li><li>Ansible</li></ul>
+          </article>
+          <article class="track reveal">
+            <div class="track-top"><svg class="ico"><use href="#i-branch"/></svg><span>05</span></div>
+            <h3>CI/CD</h3>
+            <p>Pipelines that build, test, scan and deploy automatically on every commit.</p>
+            <ul class="tags"><li>Jenkins</li><li>GitHub Actions</li><li>Argo CD</li></ul>
+          </article>
+          <article class="track reveal">
+            <div class="track-top"><svg class="ico"><use href="#i-shield"/></svg><span>06</span></div>
+            <h3>DevSecOps</h3>
+            <p>Secure the cloud and the pipeline: identity, secrets, code and image scanning, posture management.</p>
+            <ul class="tags"><li>IAM</li><li>SonarQube</li><li>Trivy</li><li>CSPM</li></ul>
+          </article>
+          <article class="track reveal">
+            <div class="track-top"><svg class="ico"><use href="#i-pulse"/></svg><span>07</span></div>
+            <h3>Observability &amp; SRE</h3>
+            <p>Monitoring, logging and alerting, plus the SRE practices that keep production reliable.</p>
+            <ul class="tags"><li>Prometheus</li><li>Grafana</li><li>Datadog</li></ul>
+          </article>
+          <article class="track reveal">
+            <div class="track-top"><svg class="ico"><use href="#i-cpu"/></svg><span>08</span></div>
+            <h3>AI Platforms &amp; LLMOps</h3>
+            <p>Run AI in production: deploy, scale and monitor LLM apps and agents on the cloud.</p>
+            <ul class="tags"><li>Azure OpenAI</li><li>LLMOps</li><li>Langfuse</li><li>MCP</li></ul>
+          </article>
+        </div>
+
+        <!-- EDIT: Data Engineering topics follow Virendra's profile (Spark, Azure data); confirm tools with him -->
+        <h3 class="track-title reveal">Data Engineering</h3>
+        <article class="track track-data reveal">
+          <div class="track-data-head">
+            <div class="card-icon"><svg class="ico"><use href="#i-database"/></svg></div>
+            <div>
+              <h3>Build the pipelines that power analytics and AI</h3>
+              <p>For people who want to move into data roles. Learn to collect, clean, transform and move data at scale, then automate and schedule it on the cloud.</p>
+            </div>
+          </div>
+          <ol class="data-steps">
+            <li><span>01</span>SQL &amp; data modelling</li>
+            <li><span>02</span>Python for data</li>
+            <li><span>03</span>Big data with Apache Spark</li>
+            <li><span>04</span>Azure data platform</li>
+            <li><span>05</span>Pipelines &amp; orchestration</li>
+          </ol>
+          <ul class="tags"><li>SQL</li><li>Python</li><li>PySpark</li><li>Azure Data Factory</li><li>Azure Databricks</li><li>Azure Synapse</li><li>Airflow</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="sa" lang="sa">प्रवेश</span> How it works</p>
+          <h2>Like a tuition, built for your tech career.</h2>
+        </div>
+        <ol class="steps">
+          <li class="reveal"><span class="step-num">1</span><h3>Message us</h3><p>Share your current role and goals on WhatsApp.</p></li>
+          <li class="reveal"><span class="step-num">2</span><h3>Free demo class</h3><p>Meet the Gurus and see a live class and lab. No payment.</p></li>
+          <li class="reveal"><span class="step-num">3</span><h3>Join the batch</h3><p>Pay the monthly fee, get lab access and join your batch group.</p></li>
+          <li class="reveal"><span class="step-num">4</span><h3>Learn every day</h3><p>Daily class, lab and challenge. Renew each month as you grow.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <!-- EDIT: update the fee and inclusions here (and in the FAQ) -->
+    <section id="pricing" class="section">
+      <div class="container pricing-grid">
+        <div class="pricing-copy reveal">
+          <p class="eyebrow"><span class="sa" lang="sa">गुरु दक्षिणा</span> Fees</p>
+          <h2>One monthly fee.<br>Just like tuition.</h2>
+          <p class="section-lead">No course packages, no big upfront payment, no hidden add-ons. Pay for the month, attend every day, and continue as long as you’re learning.</p>
+          <ul class="assurances">
+            <li><svg class="ico"><use href="#i-check"/></svg> First demo class is free</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Same fee for DevOps or Data Engineering</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> No lock-in. Stop any month</li>
+          </ul>
+        </div>
+        <article class="price-card reveal">
+          <div class="price-head">
+            <h3>Gurukul Monthly</h3>
+            <span class="badge">Live online</span>
+          </div>
+          <p class="price"><span class="currency">₹</span>10,000<span class="per">/ month</span></p>
+          <p class="price-note">Everything included. Pay monthly.</p>
+          <ul class="checklist">
+            <li><svg class="ico"><use href="#i-check"/></svg> Live classes every day</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Daily hands-on labs &amp; challenges</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Doubt clearing with your Guru</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Regular tests &amp; progress checks</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Class recordings to revise anytime</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Real-world projects</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Resume review &amp; mock interviews</li>
+          </ul>
+          <a class="btn btn-primary btn-block wa" data-msg="Hi DevOps Gurukul! I'm interested in joining the tuition (₹10,000/month). Can you share the next batch details?" href="https://wa.me/919424770177">
+            Enroll on WhatsApp <svg class="ico ico-sm"><use href="#i-arrow"/></svg>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- GURUS -->
+    <!-- EDIT: Guru tech stacks (first name + stack only, no employers), taken from LinkedIn profiles -->
+    <section id="gurus" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="sa" lang="sa">गुरुजन</span> Gurus</p>
+          <h2>Five Gurus. One Gurukul.</h2>
+          <p class="section-lead">50+ years of combined industry experience. Every Guru uses these tools at work every day, so what you learn is what teams use right now.</p>
+        </div>
+        <div class="mentors">
+          <article class="mentor reveal">
+            <div class="avatar">A</div>
+            <h3>Abhishek</h3>
+            <p class="track-label">Platform Engineering &amp; SRE</p>
+            <ul class="tags"><li>AWS</li><li>GCP</li><li>Grafana</li><li>Helm</li><li>Kubernetes</li><li>Terraform</li></ul>
+          </article>
+          <article class="mentor reveal">
+            <div class="avatar">A</div>
+            <h3>Ankit</h3>
+            <p class="track-label">Cloud Architecture &amp; AI Platforms</p>
+            <ul class="tags"><li>AWS</li><li>Azure</li><li>Kubernetes</li><li>LLMOps</li><li>Terraform</li></ul>
+          </article>
+          <article class="mentor reveal">
+            <div class="avatar">G</div>
+            <h3>Gaurav</h3>
+            <p class="track-label">Cloud Security &amp; DevSecOps</p>
+            <ul class="tags"><li>AWS</li><li>Docker</li><li>GCP</li><li>Oracle Cloud</li><li>Terraform</li></ul>
+          </article>
+          <article class="mentor reveal">
+            <div class="avatar">S</div>
+            <h3>Saurabh</h3>
+            <p class="track-label">SRE &amp; Automation</p>
+            <ul class="tags"><li>Ansible</li><li>AWS</li><li>Kubernetes</li><li>Linux</li><li>Python</li><li>Terraform</li></ul>
+          </article>
+          <article class="mentor reveal">
+            <div class="avatar avatar-data">V</div>
+            <h3>Virendra</h3>
+            <p class="track-label track-label-data">Data Engineering</p>
+            <ul class="tags"><li>Apache Spark</li><li>Azure Data</li><li>Big Data</li><li>Data Modelling</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container faq-grid">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="sa" lang="sa">प्रश्नोत्तर</span> FAQ</p>
+          <h2>Questions, answered.</h2>
+          <p class="section-lead">Still unsure? Message us and a Guru will reply personally.</p>
+          <a class="btn btn-ghost wa" data-msg="Hi DevOps Gurukul! I have a question." href="https://wa.me/919424770177">
+            <svg class="ico ico-sm"><use href="#i-chat"/></svg> Ask on WhatsApp
+          </a>
+        </div>
+        <div class="faq-list reveal">
+          <details>
+            <summary>How is this different from an online course?</summary>
+            <p>It works like tuition, not a recorded course. You attend a live class every day with a Guru, practise in a lab, solve a daily challenge and get your doubts cleared. You pay monthly and continue as long as you want, and you can join in any month.</p>
+          </details>
+          <details>
+            <summary>Who is this for?</summary>
+            <p>IT professionals who want to move into or grow in DevOps, Cloud or Data Engineering roles, such as support, testing, sysadmin, developer and analyst roles. Basic IT familiarity is enough to start.</p>
+          </details>
+          <details>
+            <summary>Where are the classes held?</summary>
+            <p>Everything is live online, so you can join from any city or country. All you need is a laptop and an internet connection. Recordings are shared if you miss a class.</p>
+          </details>
+          <details>
+            <summary>What does the fee include?</summary>
+            <p>₹10,000 per month covers everything: daily live classes, labs, daily challenges, doubt clearing, tests, recordings, projects, resume review and mock interviews. There are no other charges.</p>
+          </details>
+          <details>
+            <summary>Can I try before paying?</summary>
+            <p>Yes. Your first demo class is free. Message us on WhatsApp to book it.</p>
+          </details>
+          <details>
+            <summary>Can I stop anytime?</summary>
+            <p>Yes. There’s no lock-in. Simply don’t renew for the next month.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <p class="sa-big" lang="sa">योगः कर्मसु कौशलम्</p>
+          <p class="sa-meaning">“Excellence in action is yoga.” · Bhagavad Gita 2.50</p>
+          <h2>Skill comes from practice.<br>Start yours this month.</h2>
+          <div class="hero-ctas center">
+            <a class="btn btn-primary btn-lg wa" data-msg="Hi DevOps Gurukul! I'd like to book a free demo class." href="https://wa.me/919424770177">
+              Book a free demo class <svg class="ico ico-sm"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+          <p class="cta-note">Or WhatsApp us at +91 94247 70177</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#top" class="brand">
+          <img src="assets/logo-mark.svg" alt="" width="40" height="37">
+          <span>DevOps <em>Gurukul</em></span>
+        </a>
+        <p class="footer-tag">Live online tuition for Linux, Cloud, DevOps &amp; Data Engineering. Learn. Practice. Upgrade. Grow.</p>
+        <p class="footer-sa"><span lang="sa">तमसो मा ज्योतिर्गमय</span> · Lead me from darkness to light</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#pricing">Fees</a>
+        <a href="#gurus">Gurus</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a class="wa" data-msg="Hi DevOps Gurukul!" href="https://wa.me/919424770177">WhatsApp: +91 94247 70177</a>
+        <span>Live online · Join from anywhere</span>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <p>© <span id="year">2026</span> DevOps Gurukul. All rights reserved.</p>
+      <p>All content, design and curriculum on this site are the property of DevOps Gurukul. Copying or reproduction without written permission is prohibited.</p>
+    </div>
+  </footer>
+
+  <a class="wa-float wa" data-msg="Hi DevOps Gurukul! I have a question." href="https://wa.me/919424770177" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5l-.6-.3z"/></svg>
+  </a>
+
+  <!-- Shown over the page if developer tools are opened -->
+  <div class="shield-overlay" aria-hidden="true">
+    <svg class="ico"><use href="#i-shield"/></svg>
+    <p>Content protected</p>
+    <span>© DevOps Gurukul. Please close developer tools to continue.</span>
+  </div>
+</body>
+</html>

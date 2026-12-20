@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 4 96 88" role="img" aria-label="DevOps Gurukul logo">
+  <!-- The DevOps infinity loop as a diya (lamp), with the flame of knowledge rising from its centre -->
+  <defs>
+    <linearGradient id="loop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2F80ED"/>
+      <stop offset="0.5" stop-color="#5B6CF0"/>
+      <stop offset="1" stop-color="#FF9933"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FF6A00"/>
+      <stop offset="1" stop-color="#FFC94D"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 72 C48 56 18 50 18 72 C18 94 48 88 60 72 C72 56 102 50 102 72 C102 94 72 88 60 72 Z"
+        fill="none" stroke="url(#loop)" stroke-width="10.5" stroke-linejoin="round"/>
+  <path d="M60 6 C46 25 42 40 47 52 C50 60 70 60 73 52 C78 40 74 25 60 6 Z" fill="url(#flame)"/>
+  <path d="M60 29 C53 39 52 46 54 51 C56 55 64 55 66 51 C68 46 67 39 60 29 Z" fill="#FFF3C4"/>
+</svg>
