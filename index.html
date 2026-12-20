@@ -466,25 +466,29 @@
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div>
-        <a href="#top" class="brand">
+      <div class="footer-about">
+        <a href="#top" class="brand" aria-label="DevOps Gurukul home">
           <img src="assets/logo-mark.svg" alt="" width="40" height="37">
           <span>DevOps <em>Gurukul</em></span>
         </a>
         <p class="footer-tag">Live online tuition for Linux, Cloud, DevOps &amp; Data Engineering. Learn. Practice. Upgrade. Grow.</p>
-        <p class="footer-sa"><span lang="sa">तमसो मा ज्योतिर्गमय</span> · Lead me from darkness to light</p>
+        <p class="footer-sa"><span lang="sa">तमसो मा ज्योतिर्गमय</span><span>Lead me from darkness to light</span></p>
       </div>
-      <div>
-        <h4>Explore</h4>
-        <a href="#curriculum">Curriculum</a>
-        <a href="#pricing">Fees</a>
-        <a href="#gurus">Gurus</a>
-        <a href="#faq">FAQ</a>
-      </div>
-      <div>
+      <nav aria-labelledby="footer-explore-title">
+        <h4 id="footer-explore-title">Explore</h4>
+        <ul class="footer-links">
+          <li><a href="#curriculum">Curriculum</a></li>
+          <li><a href="#pricing">Fees</a></li>
+          <li><a href="#gurus">Gurus</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
         <h4>Contact</h4>
-        <a class="wa" data-msg="Hi DevOps Gurukul!" href="https://wa.me/919424770177">Chat on WhatsApp</a>
-        <span>Live online · Join from anywhere</span>
+        <a class="btn btn-ghost btn-sm wa" data-msg="Hi DevOps Gurukul!" href="https://wa.me/919424770177">
+          <svg class="ico ico-sm" aria-hidden="true"><use href="#i-chat"/></svg> Chat on WhatsApp
+        </a>
+        <p class="footer-availability">Live online · Join from anywhere</p>
       </div>
     </div>
     <div class="container footer-legal">

@@ -15,6 +15,7 @@ python3 -m http.server 5500
 |---|---|
 | Monthly fee and what's included | `index.html`, `#pricing` section (also the fee in the FAQ) |
 | Why tuition benefits and mentor highlight | `index.html`, `#why` section; `css/styles.css`, `.bento` and `.card-feature` styles |
+| Footer copy, navigation and contact link | `index.html`, `.site-footer` section; `css/styles.css`, footer styles |
 | Guru first names and tech stacks | `index.html`, `#gurus` section |
 | WhatsApp destination (not displayed as text) | `js/main.js`, `WHATSAPP_NUMBER`; fallback `wa.me` links in `index.html` |
 | Copy protection on/off | `js/protect.js`, `PROTECT` (set `false` while editing locally) |

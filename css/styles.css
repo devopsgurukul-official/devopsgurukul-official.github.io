@@ -268,8 +268,8 @@ p { margin: 0 0 1em; }
 .eyebrow .sa::after, .daily-label .sa::after { content: "·"; margin: 0 .6em; color: var(--dim); }
 .daily-flow small.sa { display: block; font: 500 .78rem var(--font-sa); color: var(--saffron-2); margin-bottom: .1rem; }
 .sa-meaning { color: var(--dim); font-size: .88rem; font-style: italic; margin: -.4rem 0 1.4rem; }
-.footer-sa { margin-top: .6rem; font-size: .85rem; color: var(--dim); }
-.footer-sa span { font-family: var(--font-sa); font-size: .98rem; color: var(--saffron-2); }
+.footer-sa { display: grid; gap: .2rem; margin: .6rem 0 0; font-size: .85rem; color: var(--muted); }
+.footer-sa [lang="sa"] { font-family: var(--font-sa); font-size: .98rem; color: var(--text); }
 .section-lead { color: var(--muted); font-size: 1.05rem; }
 
 .card, .track, .mentor, .price-card, .steps li, .faq-list details, .cta-panel {
@@ -469,14 +469,30 @@ details p { color: var(--muted); margin: .8rem 0 0; font-size: .95rem; }
 .cta-note a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ===== Footer ===== */
-.site-footer { border-top: 1px solid var(--border); padding: 3.5rem 0 2rem; font-size: .9rem; color: var(--muted); }
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1.3fr; gap: 2rem; }
-.footer-grid h4 { font-size: .8rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .14em; color: var(--dim); font-weight: 500; margin-bottom: 1rem; }
-.footer-grid a:not(.brand), .footer-grid span { display: block; margin-bottom: .55rem; }
-.footer-grid a:not(.brand):hover { color: var(--text); }
-.footer-tag { margin-top: 1rem; max-width: 20rem; }
-.footer-legal { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: .8rem; color: var(--dim); }
-.footer-legal p { margin: 0 0 .3rem; }
+.site-footer {
+  border-top: 1px solid var(--border); padding: 3rem 0 2rem; background: var(--bg-raise);
+  font-size: .9rem; color: var(--muted); overflow-wrap: anywhere;
+}
+.footer-grid { display: grid; grid-template-columns: 1.6fr .8fr 1fr; gap: 3rem; align-items: start; }
+.footer-grid > * { min-width: 0; }
+.site-footer .brand { width: fit-content; max-width: 100%; color: var(--text); }
+.site-footer .brand img { flex: none; }
+.site-footer .brand span { min-width: 0; }
+.site-footer a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 4px; }
+.footer-grid h4 { font-size: .8rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .14em; color: var(--text); font-weight: 600; margin-bottom: .75rem; }
+.footer-links { display: grid; gap: .2rem; list-style: none; margin: 0; padding: 0; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 36px; padding: .25rem 0; text-underline-offset: 4px; }
+.footer-links a:hover { color: var(--text); text-decoration: underline; }
+.footer-tag { margin: 1rem 0; max-width: 24rem; }
+.footer-contact .btn { min-height: 44px; max-width: 100%; }
+.footer-availability { margin: .85rem 0 0; max-width: 18rem; }
+.footer-legal {
+  display: grid; grid-template-columns: 1fr 1.8fr; gap: 1rem 2rem;
+  margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border);
+  padding-right: 64px; /* Keep text clear of the floating WhatsApp button. */
+  font-size: .8rem; color: var(--muted);
+}
+.footer-legal p { margin: 0; min-width: 0; }
 
 .wa-float {
   position: fixed; right: 22px; bottom: 22px; z-index: 60;
@@ -527,6 +543,8 @@ html.dt-open main, html.dt-open .site-header, html.dt-open .site-footer { filter
   .data-steps li:nth-child(3) .data-step-arrow { display: none; }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .steps li::after { display: none; }
+  .site-footer { padding-bottom: 6rem; }
+  .footer-legal { padding-right: 0; }
 }
 @media (max-width: 860px) {
   .nav-toggle { display: block; margin-left: .6rem; }
@@ -546,7 +564,8 @@ html.dt-open main, html.dt-open .site-header, html.dt-open .site-footer { filter
   .daily-flow { grid-template-columns: repeat(2, 1fr); row-gap: 1.3rem; }
   .daily-flow li::after { display: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
-  .footer-grid > div:first-child { grid-column: span 2; }
+  .footer-about { grid-column: span 2; }
+  .footer-legal { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .bento, .tracks, .steps { grid-template-columns: 1fr; }
@@ -561,7 +580,9 @@ html.dt-open main, html.dt-open .site-header, html.dt-open .site-footer { filter
   .track-data-head { flex-direction: column; }
   .price-card { padding: 1.6rem; }
   .footer-grid { grid-template-columns: 1fr; }
-  .footer-grid > div:first-child { grid-column: auto; }
+  .footer-about { grid-column: auto; }
+  .footer-links { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: .2rem .8rem; }
+  .footer-links a { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
