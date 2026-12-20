@@ -1,0 +1,41 @@
+js/protect.js
+  s_be9ecc5c31a101::t_e08247be447442 3,9-14
+  s_be9ecc5c31a101::t_14587633d72893 29-33
+README.md
+  s_be9ecc5c31a101::t_14587633d72893 23
+js/main.js
+  s_be9ecc5c31a101::t_fbe99703857bf9 56,64-87
+  s_be9ecc5c31a101::t_e08247be447442 1-3,50-55
+index.html
+  s_be9ecc5c31a101::t_e08247be447442 15,19,34,93-95,422
+  s_be9ecc5c31a101::t_50c35179eacdec 14
+  s_be9ecc5c31a101::t_e9e2a8a1b4d0a6 20-23,83-90,109,458-461
+  s_be9ecc5c31a101::t_c6a00f325daac5 462
+manifest.webmanifest
+  s_be9ecc5c31a101::t_c5622c3e10d66b 1-16
+assets/app-icon.svg
+  s_be9ecc5c31a101::t_1c4930631ae3f5 1-25
+css/styles.css
+  s_be9ecc5c31a101::t_295431edbbad31 526-568,574
+  s_be9ecc5c31a101::t_1aebb5da0c3399 11,51,54-55,155,159,477-478,491-503,516
+  s_be9ecc5c31a101::t_14587633d72893 449
+  s_be9ecc5c31a101::t_99238602b8a14e 569-573
+  s_be9ecc5c31a101::t_9f8c534e2a82b2 575,577-578
+  s_be9ecc5c31a101::t_95c99e5e25167e 576,579
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d01ae904a0c93d612e604037c349445da6f34586",
+  "prompts": {},
+  "sessions": {
+    "s_be9ecc5c31a101": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8954d895-7b08-46e4-8650-0ca657b35206",
+        "model": "unknown"
+      },
+      "human_author": "Saurabh Pandey <10954457+issaurabhpandey@users.noreply.github.com>"
+    }
+  }
+}
