@@ -1,0 +1,24 @@
+README.md
+  s_f068208894a3e5::t_9c7fb3e6e0c198 18
+css/styles.css
+  s_f068208894a3e5::t_9c7fb3e6e0c198 271-272,472-491,493-495,546,567-568,583-585
+  s_f068208894a3e5::t_2923408afe7e7f 492,547
+index.html
+  s_f068208894a3e5::t_9c7fb3e6e0c198 469-470,475,477-486,488-491
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6bef6aef05dc158a7881a397b5ff974eb5550e5a",
+  "prompts": {},
+  "sessions": {
+    "s_f068208894a3e5": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "b2472367-bc7e-4997-bf82-0e7a1b4fb279",
+        "model": "unknown"
+      },
+      "human_author": "DevOps Gurukul <371378528+devopsgurukul-official@users.noreply.github.com>"
+    }
+  }
+}
