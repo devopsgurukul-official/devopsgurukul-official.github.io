@@ -1,0 +1,37 @@
+README.md
+  s_f068208894a3e5::t_7eff6e5a5a18de 28
+  s_f068208894a3e5::t_582d8fc186d8d3 17
+  s_f068208894a3e5::t_5760a2ad939ba8 19
+  s_f068208894a3e5::t_b69a91dc21da2c 29
+  s_f068208894a3e5::t_860b88f7950642 30
+  s_f068208894a3e5::t_59f42566b026d9 33
+css/styles.css
+  s_f068208894a3e5::t_2c627ddd0c5eab 290-291,293,296,332
+  s_f068208894a3e5::t_582d8fc186d8d3 292,294-295,297-304,306-308,310-312,314-331,336,339-346,433,544
+  s_f068208894a3e5::t_860b88f7950642 427,430,434-438,525-526,558-559
+  s_f068208894a3e5::t_5760a2ad939ba8 468
+  s_f068208894a3e5::t_7eff6e5a5a18de 305
+  s_f068208894a3e5::t_effe7248c5d05d 423,432
+index.html
+  s_f068208894a3e5::t_582d8fc186d8d3 140,142,144-145,149-153,155-161,163,166-170,173,176-179,182,184-188,191,193-197,200
+  s_f068208894a3e5::t_7eff6e5a5a18de 7,123,132,175,180-181,316-318,346,417,429
+  s_f068208894a3e5::t_860b88f7950642 276-300
+  s_f068208894a3e5::t_b69a91dc21da2c 162,367
+  s_f068208894a3e5::t_5760a2ad939ba8 455,481
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cc3f497f9ede138f45b6f8db375836cd950ff1d2",
+  "prompts": {},
+  "sessions": {
+    "s_f068208894a3e5": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "b2472367-bc7e-4997-bf82-0e7a1b4fb279",
+        "model": "unknown"
+      },
+      "human_author": "DevOps Gurukul <371378528+devopsgurukul-official@users.noreply.github.com>"
+    }
+  }
+}
