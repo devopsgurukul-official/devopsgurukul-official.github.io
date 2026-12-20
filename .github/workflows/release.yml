@@ -1,0 +1,56 @@
+name: Release website
+
+on:
+  create:
+
+permissions: {}
+
+concurrency:
+  group: production-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event.ref_type == 'branch' && startsWith(github.event.ref, 'release-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate the release snapshot
+        env:
+          RELEASE_BRANCH: ${{ github.event.ref }}
+        run: |
+          [[ "$RELEASE_BRANCH" =~ ^release-(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || {
+            echo "::error::Release branch must be named release-X.Y.Z"; exit 1;
+          }
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/develop || {
+            echo "::error::Create releases from reviewed commits already merged into develop"; exit 1;
+          }
+          test -s index.html
+          test -s css/styles.css
+          test -s js/main.js
+          test -s js/protect.js
+          test -s assets/logo-square.png
+      - uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: .
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the release snapshot
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
