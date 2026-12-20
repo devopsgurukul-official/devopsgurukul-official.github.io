@@ -46,6 +46,8 @@ gh release create release-1.0.1 --target main --title "release-1.0.1" --generate
 
 GitHub does not prevent opening a PR from an incorrect branch name; the required branch-policy check rejects the unsupported flow. Bot-created PRs explicitly dispatch this check because `GITHUB_TOKEN` events do not reliably start another workflow.
 
+The repository Actions policy explicitly permits `pull_request_target` and `workflow_dispatch` only for `.github/workflows/branch-policy.yml`. This trusted workflow reads PR metadata without checking out PR code; other workflows retain GitHub's default event restrictions.
+
 ## Notes
 
 - **Learning format:** Describe the practical component as working sessions, not labs or lab access.
