@@ -1,12 +1,17 @@
 // Copy protection. This deters casual copying only: anything a browser
 // displays can still be captured by a determined person.
-// EDIT: set to false while editing the site locally.
+// Set to false while editing the site locally.
 const PROTECT = true;
 
 (() => {
   if (!PROTECT) return;
 
-  const block = (e) => e.preventDefault();
+  // Elements marked .allow-copy (the WhatsApp number) stay selectable
+  const block = (e) => {
+    const el = e.target.nodeType === 3 ? e.target.parentElement : e.target;
+    if (el && el.closest && el.closest(".allow-copy")) return;
+    e.preventDefault();
+  };
   ["contextmenu", "selectstart", "copy", "cut", "dragstart"].forEach((type) =>
     document.addEventListener(type, block)
   );
@@ -21,7 +26,11 @@ const PROTECT = true;
         e.key === "F12" ||
         (mod && ["KeyS", "KeyU", "KeyP", "KeyA", "KeyC", "KeyX"].includes(code)) ||
         (mod && (e.shiftKey || e.altKey) && ["KeyI", "KeyJ", "KeyC", "KeyU"].includes(code));
-      if (blocked) {
+      const sel = window.getSelection();
+      const node = sel && sel.anchorNode;
+      const selEl = node && (node.nodeType === 3 ? node.parentElement : node);
+      const copyingAllowed = code === "KeyC" && selEl && selEl.closest && selEl.closest(".allow-copy");
+      if (blocked && !copyingAllowed) {
         e.preventDefault();
         e.stopPropagation();
       }
