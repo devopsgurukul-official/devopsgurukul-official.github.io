@@ -24,6 +24,29 @@ python3 -m http.server 5500
 
 Search for `EDIT:` comments in the code to find the places most likely to change.
 
+## Branches and production releases
+
+- `develop` is the default integration branch. Open feature PRs from `feature/<name>` into `develop`.
+- Create a versioned `release-X.Y.Z` branch from a reviewed commit in `develop`, for example `release-1.0.0`.
+- **Creating that release branch triggers the production deployment.** Creating feature branches or tags does not deploy. Subsequent pushes to a release branch and merges to `main` or `develop` do not deploy either.
+- The workflow validates the version and that the release commit belongs to `develop`, then deploys the immutable creation-event commit through GitHub Pages Actions.
+- Promote `release-X.Y.Z` into `main` with a PR to record the production version. Only same-repository release branches may target `main`; only same-repository `develop` may target release branches.
+- `main`, `develop` and `release-*` require PRs, resolved conversations and branch-policy checks. Deletion and force pushes are blocked. No reviewer approval is required for this single-maintainer repository.
+- A release fix goes through `feature/*` into `develop`, followed by a **new** release branch/version. Do not expect updating an existing release branch to redeploy.
+- GitHub's `create` event cannot filter branch names at the workflow level, so non-release creations can appear as skipped workflow runs; no deployment job runs.
+
+Example after merging the desired feature PRs:
+
+```sh
+git fetch origin
+git switch --create release-1.0.1 origin/develop
+git push --set-upstream origin release-1.0.1
+# This creates the branch and starts production deployment.
+gh pr create --base main --head release-1.0.1 --title "Release 1.0.1"
+```
+
+GitHub does not prevent opening a PR from an incorrect branch name; the required branch-policy check rejects the unsupported flow. Bot-created PRs explicitly dispatch this check because `GITHUB_TOKEN` events do not reliably start another workflow.
+
 ## Notes
 
 - **Learning format:** Describe the practical component as working sessions, not labs or lab access.
