@@ -1,6 +1,4 @@
-window.gkReady = true;
-
-// WhatsApp number used by every "wa" link (country code, digits only)
+// EDIT: WhatsApp number used by every "wa" link (country code, digits only)
 const WHATSAPP_NUMBER = "919424770177";
 
 // Point every WhatsApp link at the number with its own pre-filled message
@@ -47,43 +45,12 @@ toggle.addEventListener("click", () => {
   const open = links.classList.toggle("open");
   toggle.setAttribute("aria-expanded", String(open));
 });
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && links.classList.contains("open")) {
-    links.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.focus();
-  }
-});
 links.querySelectorAll("a").forEach((a) =>
   a.addEventListener("click", () => {
     links.classList.remove("open");
     toggle.setAttribute("aria-expanded", "false");
   })
 );
-
-// Phones: show the bottom action bar once the hero buttons scroll out of view
-const mobileCta = document.querySelector(".mobile-cta");
-const heroCtas = document.querySelector(".hero-ctas");
-new IntersectionObserver(([entry]) => {
-  mobileCta.classList.toggle("show", !entry.isIntersecting && entry.boundingClientRect.top < 0);
-}).observe(heroCtas);
-
-// "Install app" button, shown only when the browser offers installation (Android/Chrome)
-let installPrompt = null;
-const installBtn = document.querySelector(".install-btn");
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  installPrompt = e;
-  installBtn.hidden = false;
-});
-installBtn.addEventListener("click", async () => {
-  if (!installPrompt) return;
-  installPrompt.prompt();
-  await installPrompt.userChoice;
-  installPrompt = null;
-  installBtn.hidden = true;
-});
-window.addEventListener("appinstalled", () => (installBtn.hidden = true));
 
 // Header background once the page scrolls
 const header = document.querySelector(".site-header");

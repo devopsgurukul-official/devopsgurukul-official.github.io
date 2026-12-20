@@ -20,7 +20,7 @@ python3 -m http.server 5500
 | Colours and fonts | `css/styles.css`, `:root` (dark) and `:root[data-theme="light"]` (light) variables |
 | Logo | `assets/logo-mark.svg` (icon), `assets/logo-square.svg` / `.png` (profile picture / social preview) |
 
-The fee appears in the hero, fee card, FAQ and WhatsApp messages; update all of them together.
+Search for `EDIT:` comments in the code to find the places most likely to change.
 
 ## Notes
 
