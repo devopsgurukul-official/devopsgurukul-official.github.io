@@ -1,7 +1,8 @@
 name: Release website
 
 on:
-  create:
+  release:
+    types: [published]
 
 permissions: {}
 
@@ -11,7 +12,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.event.ref_type == 'branch' && startsWith(github.event.ref, 'release-')
+    if: github.event.release.prerelease == false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -24,13 +25,20 @@ jobs:
           persist-credentials: false
       - name: Validate the release snapshot
         env:
-          RELEASE_BRANCH: ${{ github.event.ref }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TARGET: ${{ github.event.release.target_commitish }}
         run: |
-          [[ "$RELEASE_BRANCH" =~ ^release-(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || {
-            echo "::error::Release branch must be named release-X.Y.Z"; exit 1;
+          [[ "$RELEASE_TAG" =~ ^release-(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || {
+            echo "::error::Release tag must be named release-X.Y.Z"; exit 1;
           }
-          git merge-base --is-ancestor "$GITHUB_SHA" origin/develop || {
-            echo "::error::Create releases from reviewed commits already merged into develop"; exit 1;
+          [[ "$RELEASE_TARGET" == main ]] || {
+            echo "::error::Choose main as the GitHub Release target"; exit 1;
+          }
+          [[ $(git rev-parse --verify "refs/tags/$RELEASE_TAG^{commit}") == "$GITHUB_SHA" ]] || {
+            echo "::error::Release tag does not match the published snapshot"; exit 1;
+          }
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || {
+            echo "::error::Release tags must point to commits already merged into main"; exit 1;
           }
           test -s index.html
           test -s css/styles.css
