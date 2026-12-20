@@ -1,0 +1,23 @@
+.github/workflows/release.yml
+  s_f068208894a3e5::t_d3cc8e453a9b9a 4-5,15,28-29,31-32,34-41
+.github/workflows/branch-policy.yml
+  s_f068208894a3e5::t_d3cc8e453a9b9a 5,43,52,55
+README.md
+  s_f068208894a3e5::t_d3cc8e453a9b9a 30-37,42-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e2dd88a9e469d6648b1011ef7c2ffd31f87b07f5",
+  "prompts": {},
+  "sessions": {
+    "s_f068208894a3e5": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "b2472367-bc7e-4997-bf82-0e7a1b4fb279",
+        "model": "unknown"
+      },
+      "human_author": "DevOps Gurukul <371378528+devopsgurukul-official@users.noreply.github.com>"
+    }
+  }
+}
