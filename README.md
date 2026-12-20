@@ -27,25 +27,26 @@ Search for `EDIT:` comments in the code to find the places most likely to change
 ## Branches and production releases
 
 - `develop` is the default integration branch. Open feature PRs from `feature/<name>` into `develop`.
-- Create a versioned `release-X.Y.Z` branch from a reviewed commit in `develop`, for example `release-1.0.0`.
-- **Creating that release branch triggers the production deployment.** Creating feature branches or tags does not deploy. Subsequent pushes to a release branch and merges to `main` or `develop` do not deploy either.
-- The workflow validates the version and that the release commit belongs to `develop`, then deploys the immutable creation-event commit through GitHub Pages Actions.
-- Promote `release-X.Y.Z` into `main` with a PR to record the production version. Only same-repository release branches may target `main`; only same-repository `develop` may target release branches.
-- `main`, `develop` and `release-*` require PRs, resolved conversations and branch-policy checks. Deletion and force pushes are blocked. No reviewer approval is required for this single-maintainer repository.
-- A release fix goes through `feature/*` into `develop`, followed by a **new** release branch/version. Do not expect updating an existing release branch to redeploy.
-- GitHub's `create` event cannot filter branch names at the workflow level, so non-release creations can appear as skipped workflow runs; no deployment job runs.
+- Promote the reviewed changes with a same-repository `develop` -> `main` PR.
+- **Publish a GitHub Release with a `release-X.Y.Z` tag and target `main`** to deploy production. Use tags and GitHub Releases, not release branches.
+- In GitHub's **Releases -> Draft a new release** screen, explicitly select **Target: main** (the repository default remains `develop`) and create the next tag, for example `release-1.0.1`.
+- Only publishing a stable release starts deployment. Branch creation, branch/tag pushes, merges, draft releases and prereleases do not deploy.
+- The workflow validates the tag version, the `main` target, the tag's exact commit and that the commit belongs to `main`, then deploys the immutable published snapshot through GitHub Pages Actions.
+- `main` and `develop` require PRs, resolved conversations and branch-policy checks. Deletion and force pushes are blocked. No reviewer approval is required for this single-maintainer repository.
+- `release-*` tags cannot be moved or deleted. Publish a new version for fixes rather than changing an existing tag.
+- The production environment accepts only `release-*` **tags**, not branches.
 
 Example after merging the desired feature PRs:
 
 ```sh
-git fetch origin
-git switch --create release-1.0.1 origin/develop
-git push --set-upstream origin release-1.0.1
-# This creates the branch and starts production deployment.
-gh pr create --base main --head release-1.0.1 --title "Release 1.0.1"
+gh pr create --base main --head develop --title "Prepare release 1.0.1"
+# After the PR is merged, create the tag from main and publish the release:
+gh release create release-1.0.1 --target main --title "release-1.0.1" --generate-notes
 ```
 
 GitHub does not prevent opening a PR from an incorrect branch name; the required branch-policy check rejects the unsupported flow. Bot-created PRs explicitly dispatch this check because `GITHUB_TOKEN` events do not reliably start another workflow.
+
+The repository Actions policy explicitly permits `pull_request_target` and `workflow_dispatch` only for `.github/workflows/branch-policy.yml`. This trusted workflow reads PR metadata without checking out PR code; other workflows retain GitHub's default event restrictions.
 
 ## Notes
 
