@@ -20,7 +20,7 @@ function applyTheme(pref) {
   const light = pref === "light" || (pref === "system" && systemLight.matches);
   root.dataset.themePref = pref;
   root.dataset.theme = light ? "light" : "dark";
-  themeMeta.content = light ? "#FFFFFF" : "#0D1420";
+  themeMeta.content = light ? "#F8F9FC" : "#06080F";
   themeButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeOption === pref)));
 }
 
@@ -41,29 +41,16 @@ applyTheme(root.dataset.themePref || "system");
 // Mobile menu
 const toggle = document.querySelector(".nav-toggle");
 const links = document.getElementById("nav-links");
-function setMenuOpen(open) {
-  links.classList.toggle("open", open);
-  toggle.setAttribute("aria-expanded", String(open));
-  toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-}
 toggle.addEventListener("click", () => {
-  setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
+  const open = links.classList.toggle("open");
+  toggle.setAttribute("aria-expanded", String(open));
 });
 links.querySelectorAll("a").forEach((a) =>
-  a.addEventListener("click", () => setMenuOpen(false))
+  a.addEventListener("click", () => {
+    links.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+  })
 );
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && links.classList.contains("open")) {
-    setMenuOpen(false);
-    toggle.focus();
-  }
-});
-document.addEventListener("click", (event) => {
-  if (!event.target.closest(".nav")) setMenuOpen(false);
-});
-window.matchMedia("(min-width: 75rem)").addEventListener("change", (event) => {
-  if (event.matches) setMenuOpen(false);
-});
 
 // Header background once the page scrolls
 const header = document.querySelector(".site-header");
