@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://devopsgurukul-official.github.io/">
   <meta property="og:image" content="https://devopsgurukul-official.github.io/assets/logo-square.png">
   <link rel="canonical" href="https://devopsgurukul-official.github.io/">
-  <meta name="theme-color" content="#06080F">
+  <meta name="theme-color" content="#0D1420">
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
   <link rel="stylesheet" href="css/styles.css">
   <!-- Apply the saved theme before first paint so the page never flashes the wrong colours -->
@@ -31,6 +31,7 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <!-- Line icons, referenced with <use href="#i-name"> -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
@@ -58,6 +59,14 @@
     </defs>
   </svg>
 
+  <aside class="announcement" aria-label="Free demo class">
+    <a class="wa" data-msg="Hi DevOps Gurukul! I'd like to book a free demo class." href="https://wa.me/919424770177">
+      <span class="announcement-label">Your next chapter</span>
+      Start with a free live demo
+      <svg class="ico ico-sm" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+  </aside>
+
   <!-- HEADER -->
   <header class="site-header">
     <div class="container nav">
@@ -65,7 +74,7 @@
         <img src="assets/logo-mark.svg" alt="" width="46" height="42">
         <span>DevOps <em>Gurukul</em></span>
       </a>
-      <nav id="nav-links" class="nav-links">
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
         <a href="#why">Why us</a>
         <a href="#curriculum">Curriculum</a>
         <a href="#how">How it works</a>
@@ -75,9 +84,9 @@
         <a class="btn btn-primary btn-sm wa" data-msg="Hi DevOps Gurukul! I'd like to book a free demo class." href="https://wa.me/919424770177">Book free demo</a>
       </nav>
       <div class="theme-switch" role="group" aria-label="Colour theme">
-        <button type="button" data-theme-option="light" aria-pressed="false" title="Light"><svg class="ico"><use href="#i-sun"/></svg></button>
-        <button type="button" data-theme-option="dark" aria-pressed="false" title="Dark"><svg class="ico"><use href="#i-moon"/></svg></button>
-        <button type="button" data-theme-option="system" aria-pressed="false" title="System default"><svg class="ico"><use href="#i-monitor"/></svg></button>
+        <button type="button" data-theme-option="light" aria-label="Light theme" aria-pressed="false" title="Light"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        <button type="button" data-theme-option="dark" aria-label="Dark theme" aria-pressed="false" title="Dark"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        <button type="button" data-theme-option="system" aria-label="System theme" aria-pressed="false" title="System default"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></button>
       </div>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span>
@@ -85,48 +94,78 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- HERO -->
     <section id="top" class="hero">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
           <a class="pill wa" data-msg="Hi DevOps Gurukul! When does the next batch start?" href="https://wa.me/919424770177">
-            <span class="dot"></span> New batch enrolling · Live online, join from anywhere
-            <svg class="ico ico-sm"><use href="#i-arrow"/></svg>
+            <span class="dot" aria-hidden="true"></span> Small batches. Big possibilities.
+            <svg class="ico ico-sm" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
-          <h1>Daily tuition for <span class="grad">Linux, Cloud, DevOps &amp; Data.</span></h1>
+          <h1>Learn the tools.<br><span class="hero-accent">Build the confidence.</span></h1>
           <p class="lead">
-            A fixed daily class, a small batch, and a Guru who knows your progress
-            and clears every doubt. Taught live by Gurus working in the industry. ₹10,000 a month, pay as you go.
+            Live online tuition in <strong>Linux, Cloud, DevOps &amp; Data Engineering.</strong>
+            Learn with industry Gurus, put it into practice every day, and get feedback that moves you forward.
           </p>
           <div class="hero-ctas">
             <a class="btn btn-primary wa" data-msg="Hi DevOps Gurukul! I'd like to book a free demo class." href="https://wa.me/919424770177">
-              Book a free demo class <svg class="ico ico-sm"><use href="#i-arrow"/></svg>
+              Book a free demo <svg class="ico ico-sm" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
             <a class="btn btn-ghost" href="#curriculum">Explore curriculum</a>
           </div>
-          <p class="sa-line"><span lang="sa">विद्या ददाति विनयम्</span> · knowledge gives humility</p>
+          <ul class="hero-facts" aria-label="Learning at a glance">
+            <li><strong>5</strong> industry Gurus</li>
+            <li><strong>Daily</strong> working sessions</li>
+            <li><strong>₹10,000</strong> / month</li>
+          </ul>
+          <p class="sa-line"><span lang="sa">विद्या ददाति विनयम्</span> · Knowledge gives humility</p>
         </div>
 
-        <div class="hero-visual reveal" aria-hidden="true">
-          <div class="terminal">
-            <div class="terminal-bar"><i></i><i></i><i></i><span>shishya@gurukul ~ </span></div>
-            <pre><code><span class="c">$</span> git push origin main
-<span class="ok">✓</span> CI pipeline passed <span class="dim">in 42s</span>
-<span class="c">$</span> terraform apply
-<span class="ok">✓</span> 12 resources created on AWS
-<span class="c">$</span> kubectl rollout status deploy/app
-<span class="ok">✓</span> deployment "app" successfully rolled out
-<span class="c">$</span> echo $MANTRA
-<span class="saffron">Abhyas se Kaushal</span><span class="cursor">▍</span></code></pre>
+        <figure class="hero-visual reveal" aria-labelledby="session-caption">
+          <div class="session-window">
+            <div class="session-bar">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>gurukul / working-session</span>
+              <svg class="ico ico-sm" aria-hidden="true"><use href="#i-terminal"/></svg>
+            </div>
+            <div class="session-body">
+              <p class="session-eyebrow">From understanding to doing</p>
+              <h2>Your first deployment.<br>Not your first time alone.</h2>
+              <ol class="session-flow" aria-label="Working session example">
+                <li><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><span>Write</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><span>Build</span></li>
+                <li><svg class="ico" aria-hidden="true"><use href="#i-cloud"/></svg><span>Deploy</span></li>
+              </ol>
+              <div class="terminal">
+                <div class="terminal-bar"><span>deployment.yaml</span><span>Example</span></div>
+                <pre><code><span class="dim"># Small steps. Real understanding.</span>
+<span class="c">$</span> kubectl apply -f deployment.yaml
+<span class="ok">✓</span> deployment.apps/hello-gurukul created
+<span class="c">$</span> kubectl rollout status deploy/hello-gurukul
+<span class="ok">✓</span> successfully rolled out</code></pre>
+              </div>
+              <div class="session-feedback">
+                <span class="feedback-icon"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span>
+                <p><strong>A Guru by your side.</strong>Understand the why. Then try it yourself.</p>
+              </div>
+            </div>
           </div>
-          <div class="float-card fc-1"><svg class="ico"><use href="#i-check"/></svg> Daily working sessions</div>
-          <div class="float-card fc-2"><svg class="ico"><use href="#i-users"/></svg> 5 industry Gurus</div>
-        </div>
+          <figcaption id="session-caption">An illustration of how we learn. Not a live dashboard.</figcaption>
+        </figure>
       </div>
 
+      <div class="container toolbelt">
+        <p>Real tools. Practical skills.</p>
+        <ul aria-label="Tools covered in our learning tracks">
+          <li>Linux</li><li>AWS</li><li>Azure</li><li>Docker</li><li>Kubernetes</li><li>Terraform</li><li>Python</li><li>Apache Spark</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="learning-day" aria-labelledby="daily-title">
       <div class="container daily reveal">
-        <p class="daily-label"><span class="sa" lang="sa">दिनचर्या</span> A day at the Gurukul</p>
+        <h2 id="daily-title" class="daily-label"><span class="sa" lang="sa">दिनचर्या</span> A day at the Gurukul</h2>
         <ol class="daily-flow">
           <li><span class="daily-icon"><svg class="ico"><use href="#i-monitor"/></svg></span><div><small class="sa" lang="sa">श्रवण · Shravana</small><strong>Live class</strong><span>Today’s topic, taught live</span></div></li>
           <li><span class="daily-icon"><svg class="ico"><use href="#i-terminal"/></svg></span><div><small class="sa" lang="sa">अभ्यास · Abhyasa</small><strong>Working session</strong><span>Practise it the same day</span></div></li>
@@ -141,7 +180,7 @@
       <div class="container">
         <div class="section-head why-head reveal">
           <p class="eyebrow"><span class="sa" lang="sa">गुरु–शिष्य परम्परा</span> Why tuition, not a course</p>
-          <h2 id="why-title">The <span class="grad">Guru–Shishya</span> way,<br>rebuilt for working professionals.</h2>
+          <h2 id="why-title">Not another playlist.<br><span class="grad">A person in your corner.</span></h2>
           <p class="section-lead">Not another playlist to finish alone. A daily rhythm of learning, doing and growing — with a Guru by your side.</p>
         </div>
         <div class="bento">
@@ -204,14 +243,17 @@
     </section>
 
     <!-- CURRICULUM -->
-    <section id="curriculum" class="section">
+    <section id="curriculum" class="section section-tinted">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow"><span class="sa" lang="sa">पाठ्यक्रम</span> Curriculum</p>
-          <h2>Two tracks. Pick yours.</h2>
+          <h2>Two paths.<br>A more capable you.</h2>
           <p class="section-lead">The DevOps &amp; Cloud roadmap rolls on month to month, and the Data Engineering track runs alongside it. Join in any month, and your Guru places you at the right stage after your first class.</p>
         </div>
-        <h3 class="track-title reveal">DevOps &amp; Cloud</h3>
+        <div class="track-heading reveal">
+          <div><p class="track-kicker">01 / Build &amp; operate</p><h3 class="track-title">DevOps &amp; Cloud</h3></div>
+          <a class="text-link wa" data-msg="Hi DevOps Gurukul! I'd like to explore the DevOps & Cloud track." href="https://wa.me/919424770177">Find your starting point <svg class="ico ico-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
         <div class="tracks">
           <article class="track reveal">
             <div class="track-top"><svg class="ico"><use href="#i-terminal"/></svg><span>01</span></div>
@@ -264,7 +306,10 @@
         </div>
 
         <!-- EDIT: Data Engineering topics follow Virendra's profile (Spark, Azure data); confirm tools with him -->
-        <h3 class="track-title reveal">Data Engineering</h3>
+        <div class="track-heading reveal">
+          <div><p class="track-kicker">02 / Connect &amp; transform</p><h3 class="track-title">Data Engineering</h3></div>
+          <a class="text-link wa" data-msg="Hi DevOps Gurukul! I'd like to explore the Data Engineering track." href="https://wa.me/919424770177">Explore this track <svg class="ico ico-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
         <article class="track track-data reveal">
           <div class="track-data-head">
             <div class="card-icon"><svg class="ico"><use href="#i-database"/></svg></div>
@@ -310,11 +355,12 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section id="how" class="section">
+    <section id="how" class="section section-process">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow"><span class="sa" lang="sa">प्रवेश</span> How it works</p>
-          <h2>Like a tuition, built for your tech career.</h2>
+          <h2>Your next step<br>doesn’t need to be a leap.</h2>
+          <p class="section-lead">Start with a conversation. Build a routine. Keep moving forward.</p>
         </div>
         <ol class="steps">
           <li class="reveal"><span class="step-num">1</span><h3>Message us</h3><p>Share your current role and goals on WhatsApp.</p></li>
@@ -327,7 +373,7 @@
 
     <!-- PRICING -->
     <!-- EDIT: update the fee and inclusions here (and in the FAQ) -->
-    <section id="pricing" class="section">
+    <section id="pricing" class="section section-tinted">
       <div class="container pricing-grid">
         <div class="pricing-copy reveal">
           <p class="eyebrow"><span class="sa" lang="sa">गुरु दक्षिणा</span> Fees</p>
@@ -368,8 +414,8 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow"><span class="sa" lang="sa">गुरुजन</span> Gurus</p>
-          <h2>Five Gurus. One Gurukul.</h2>
-          <p class="section-lead">Get practical guidance and feedback from Gurus who use these tools at work every day.</p>
+          <h2>Real practitioners.<br>Your everyday Gurus.</h2>
+          <p class="section-lead">Five industry Gurus. One Gurukul. Practical guidance and feedback from people who use these tools at work every day.</p>
         </div>
         <div class="mentors">
           <article class="mentor reveal">
