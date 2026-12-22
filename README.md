@@ -13,7 +13,6 @@ python3 -m http.server 5500
 
 | What | Where |
 |---|---|
-| Hero copy, working-session illustration and tool strip | `index.html`, `#top`; `css/styles.css`, hero styles |
 | Monthly fee and what's included | `index.html`, `#pricing` section (also the fee in the FAQ) |
 | Why tuition benefits and mentor highlight | `index.html`, `#why` section; `css/styles.css`, `.bento` and `.card-feature` styles |
 | Footer copy, navigation and contact link | `index.html`, `.site-footer` section; `css/styles.css`, footer styles |
@@ -52,12 +51,9 @@ The repository Actions policy explicitly permits `pull_request_target` and `work
 ## Notes
 
 - **Learning format:** Describe the practical component as working sessions, not labs or lab access.
-- **Visual direction:** Original editorial layout inspired by modern developer-product sites: generous spacing, bold typography, a subtle hero dot pattern, flat cards and blue accents. Keep the Gurukul logo and Sanskrit identity; do not copy third-party text or assets.
-- **Working-session illustration:** The hero is an illustrative example, not a live dashboard. Keep its caption and avoid fabricated student results, activity or performance claims.
 - **Mentor messaging:** Emphasize practical guidance and feedback rather than combined years of experience.
 - **Curriculum styling:** Both tracks share the standard card background and blue icon accents in light and dark themes. The Data Engineering learning path uses topic icons, short descriptions and arrows that adapt to desktop, tablet and mobile layouts.
-- **Lightweight:** no frameworks, no web fonts (uses each device's system font), inline SVG icons. The redesign adds no third-party runtime dependencies.
+- **Lightweight:** no frameworks, no web fonts (uses each device's system font), inline SVG icons. About 14 KB gzipped in total.
 - **Themes:** Light / Dark / System switch in the header. The choice is saved in the browser; "System" follows the device setting and updates live when it changes.
 - **Benefits layout:** When editing `#why`, check both themes at narrow widths (320px) and with text enlarged to 200%; headings and card labels should wrap without clipping.
-- **Navigation:** The menu collapses below 75rem, closes on Escape or an outside click, and remains available without JavaScript. Keep the skip link, visible keyboard focus and labelled theme buttons.
 - **Copy protection** (`js/protect.js` + the "Copy protection" block in `css/styles.css`): blocks right-click, text selection/copy, image dragging, printing, save/view-source/dev-tools shortcuts, and blurs the page if developer tools are opened. This deters casual copying only; anything a browser displays can still be captured by a determined person.
