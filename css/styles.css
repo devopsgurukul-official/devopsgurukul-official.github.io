@@ -418,7 +418,8 @@ p { margin: 0 0 1em; }
 
 /* Curriculum track headings + Data Engineering card */
 .track-title { font-size: .95rem; color: var(--muted); font-weight: 600; margin: 0 0 1rem; }
-.tracks + .track-title { margin-top: 2.6rem; }
+.tracks + .track-title, .track-enquiry + .track-title { margin-top: 2.6rem; }
+.track-enquiry { margin-top: 1.25rem; max-width: 100%; text-align: center; }
 .track-data-head { display: flex; gap: 1.2rem; align-items: flex-start; }
 .track-data-head .card-icon { margin-bottom: 0; color: var(--blue); background: none; border: 0; }
 .track-data-head h3 { font-size: 1.25rem; letter-spacing: -.025em; }
