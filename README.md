@@ -18,6 +18,7 @@ python3 -m http.server 5500
 | Footer copy, navigation and contact link | `index.html`, `.site-footer` section; `css/styles.css`, footer styles |
 | Guru first names and tech stacks | `index.html`, `#gurus` section |
 | WhatsApp destination (not displayed as text) | `js/main.js`, `WHATSAPP_NUMBER`; fallback `wa.me` links in `index.html` |
+| Course-specific WhatsApp enquiries | `index.html`, `#curriculum` section; keep each `.track-enquiry` link's `data-msg` and encoded `href` message in sync |
 | Copy protection on/off | `js/protect.js`, `PROTECT` (set `false` while editing locally) |
 | Colours and fonts | `css/styles.css`, `:root` (dark) and `:root[data-theme="light"]` (light) variables |
 | Logo | `assets/logo-mark.svg` (icon), `assets/logo-square.svg` / `.png` (profile picture / social preview) |
