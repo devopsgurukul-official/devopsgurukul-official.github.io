@@ -1,0 +1,23 @@
+README.md
+  s_f068208894a3e5::t_1be96028826487 21
+css/styles.css
+  s_f068208894a3e5::t_1be96028826487 421-422
+index.html
+  s_f068208894a3e5::t_1be96028826487 265-267,312-314
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eb3f6bb75ad49d0af0bc9a1b6edcf27ef3ff3d5f",
+  "prompts": {},
+  "sessions": {
+    "s_f068208894a3e5": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "b2472367-bc7e-4997-bf82-0e7a1b4fb279",
+        "model": "unknown"
+      },
+      "human_author": "Saurabh Pandey (saurapa2) <saurapa2@cisco.com>"
+    }
+  }
+}
